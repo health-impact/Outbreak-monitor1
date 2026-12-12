@@ -1292,6 +1292,7 @@ function applyData(data, isLive, failReason) {
         '<div class="sector-name">' + sec.name + '</div>' +
         '<div class="sector-ports">' + sec.ports + '</div>' +
         '<div style="font-size:0.75rem; color:' + (sec.level === 'red' ? 'var(--c-red)' : 'var(--accent)') + '; margin-top:2px;">التهديد: ' + sec.threat + '</div>' +
+        (sec.confidence === 'none' ? '<div style="font-size:0.7rem; color:var(--c-yellow); margin-top:2px;">⚠ لا توجد بيانات وبائية حديثة</div>' : '') +
       '</div>' +
       '<span class="badge bg-' + sec.level + '">' + sec.score + '%</span>';
     sectorContainer.appendChild(item);
