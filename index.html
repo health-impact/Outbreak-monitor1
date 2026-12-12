@@ -560,7 +560,7 @@ tr:hover { background: var(--bg-card-hover); }
   <div class="kpi-card">
     <span class="kpi-title">مؤشر الخطر العام</span>
     <div class="kpi-value" id="kpi-national" style="color:var(--c-orange)">23.2% <span class="badge bg-green">رصد</span></div>
-    <span class="kpi-sub">أعلى تهديد قادم من الحدود الجنوبية</span>
+    <span class="kpi-sub" id="kpi-national-sub">أعلى تهديد قادم من الحدود الجنوبية</span>
   </div>
   <div class="kpi-card">
     <span class="kpi-title">بؤر الخطر الحرج (المستوى الأحمر)</span>
@@ -1192,6 +1192,11 @@ function applyData(data, isLive, failReason) {
     var badgeClass = data.national_score >= 50 ? 'bg-orange' : 'bg-green';
     var badgeLabel = data.national_score >= 75 ? 'طوارئ' : (data.national_score >= 50 ? 'تأهب' : 'رصد');
     kpi.innerHTML = data.national_score + '% <span class="badge ' + badgeClass + '">' + badgeLabel + '</span>';
+    var natSub = document.getElementById('kpi-national-sub');
+    var natTop = getTopSector(data);
+    if (natSub && natTop) {
+      natSub.textContent = 'متوسط القطاعات الست — أعلى قطاع: ' + natTop.name.split(' ')[1] + ' (' + natTop.score + '%)';
+    }
   }
 
   // تحديث كرت الخطر الحرج
